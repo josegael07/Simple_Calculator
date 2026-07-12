@@ -16,7 +16,25 @@ function divide(num1, num2) {
     return "ERROR";
   }
 
-  return Number(Math.roundTo(num1 / num2, 4));
+  return Number((num1 / num2).toFixed(4));
+}
+function operate(operator, num1, num2) {
+    num1 = Number(num1);
+    num2 = Number(num2);
+
+    switch(operator) {
+        case "+":
+            return add(num1, num2);
+
+        case "-":
+            return subtract(num1, num2);
+
+        case "x":
+            return multiply(num1, num2);
+
+        case "/":
+            return divide(num1, num2);
+    }
 }
 
 const display = document.getElementById("display");
@@ -70,7 +88,7 @@ signFlip.addEventListener("click", () => {
         display.textContent = num1;
     }
   } else {
-    if(num1 !== "" && Number(num1) !== 0 && num2 !== "."){
+    if(num2 !== "" && Number(num2) !== 0 && num2 !== "."){
         if(num2.charAt(0) === '-'){
             num2 = num2.slice(1);
         } else {
