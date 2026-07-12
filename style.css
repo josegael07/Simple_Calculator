@@ -28,17 +28,19 @@ body{
     box-shadow: 2px 2px 20px rgba(0,0,0,.5);
 }
 #display{
-    background-color: white;
     width: 340px;
     height: 75px;
     margin: 15px 0;
     border-radius: 16px;
     background-color: black;
+    color: white;
 
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
-    font-size: 64px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 48px;
     padding-right: 10px;
 }
 .row-one, .row-two, .row-three, .row-four, .row-five{
