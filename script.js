@@ -3,20 +3,20 @@ let num2 = "";
 let operator = null;
 
 function add(num1, num2) {
-  return num1 + num2;
+  return Number(num1) + Number(num2);
 }
 function subtract(num1, num2) {
-  return num1 - num2;
+  return Number(num1) - Number(num2);
 }
 function multiply(num1, num2) {
-  return num1 * num2;
+  return Number(num1) * Number(num2);
 }
 function divide(num1, num2) {
-  if (num2 === 0) {
+  if (Number(num2) === 0) {
     return "ERROR";
   }
 
-  return Number((num1 / num2).toFixed(4));
+  return Number((Number(num1) / Number(num2)).toFixed(4));
 }
 function operate(operator, num1, num2) {
     num1 = Number(num1);
@@ -41,7 +41,7 @@ const display = document.getElementById("display");
 
 const numbers = document.querySelectorAll(".num");
 numbers.forEach((num) => {
-  num.addEventListener("click", (event) => {
+  num.addEventListener("click", () => {
     if (operator === null) {
       if (num1.length < 14) {
         num1 += num.textContent;
@@ -121,11 +121,20 @@ decimal.addEventListener("click", () => {
 });
 
 const operations = document.querySelectorAll(".op");
-operations.addEventListener("click", (event) => {
-  switch (event.id) {
-    case "+":
-    case "-":
-    case "x":
-    case "/":
-  }
+operations.forEach((opButton) => {
+    opButton.addEventListener("click", () => {
+
+        if (num1 !== "" && num2 !== "" && operator !== null) {
+            let result = operate(operator, num1, num2);
+
+            num1 = Number(result);
+            num2 = "";
+            operator = opButton.id;
+            display.textContent = result;
+        } else {
+            if (num1 !== "") {
+                operator = opButton.id;
+            }
+        }
+    });
 });
