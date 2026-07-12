@@ -18,3 +18,7 @@ function divide(num1, num2){
 
     return Math.round(num1 / num2);
 }
+
+
+const buttons = document.getElementsByClassName("buttons");
+
